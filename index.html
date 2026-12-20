@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -59,7 +60,7 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
       gap: 1.5rem;
       margin-bottom: 4rem;
     }
@@ -73,7 +74,7 @@
     }
     .main-img {
       width: 100%;
-      height: 220px;
+      aspect-ratio: 16 / 9;
       object-fit: cover;
       background: #020617;
       display: block;
@@ -140,6 +141,16 @@
     .features strong {
       color: var(--accent);
     }
+    .features ul {
+      margin: 0.4rem 0 0 0;
+      padding-left: 1.1rem;
+    }
+    .features li {
+      margin-bottom: 0.3rem;
+    }
+    .features li:last-child {
+      margin-bottom: 0;
+    }
     .card-links {
       display: flex;
       gap: 1rem;
@@ -177,6 +188,7 @@
         <a href="https://github.com/rfazio-stack" target="_blank">GitHub</a>
         <a href="https://rfazio.itch.io/sens-mansion" target="_blank">itch.io</a>
         <a href="https://www.linkedin.com/in/ryan-fazio/" target="_blank">LinkedIn</a>
+        <a href="resume.pdf" target="_blank">Résumé</a>
         <a href="mailto:ryanfazio@icloud.com">Email Me</a>
       </div>
     </header>
@@ -198,13 +210,18 @@
         </div>
 
         <div class="card-content">
-          <span class="tag">Unreal Engine - Solo Project</span>
+          <span class="tag">Unreal Engine • Blueprints • Solo Project</span>
           <h3>Sen's Mansion</h3>
           <p>
             A murder-mystery puzzle game where you gather evidence against a criminal named Sen. The puzzles span several levels and test how well you remember clues.
           </p>
           <div class="features">
-            <strong>Key Features:</strong> Collision Detection, Keypad Code Puzzles That Unlock New Areas, and Propositional Logic.
+            <strong>What I Built (Blueprints):</strong>
+            <ul>
+              <li><strong>Puzzle progression:</strong> keypad code puzzles that unlock new areas, with gating rules designed using propositional logic: the player can't advance without the key and can't escape without the final item.</li>
+              <li><strong>Moving light hazards:</strong> lights that sweep through rooms and kill the player on contact.</li>
+              <li><strong>UI widgets:</strong> designed and built the game's interface widgets in UMG.</li>
+            </ul>
           </div>
           <div class="card-links">
             <a href="https://rfazio.itch.io/sens-mansion" class="btn" target="_blank">Play Build</a>
@@ -220,7 +237,7 @@
       <!-- DESTINATIONS CARD -->
       <div class="card">
         <div class="card-content">
-          <span class="tag">Swift - SwiftUI</span>
+          <span class="tag">Swift • SwiftUI</span>
           <h3>Destinations</h3>
           <p>
             A travel planning app built in SwiftUI. Pick a city, browse places to visit, add stops to a trip itinerary, and attach your own photos to each location.
@@ -237,7 +254,7 @@
       <!-- DROPS CARD -->
       <div class="card">
         <div class="card-content">
-          <span class="tag">Swift - SpriteKit</span>
+          <span class="tag">Swift • SpriteKit</span>
           <h3>Drops</h3>
           <p>
             An arcade game built with SpriteKit. Move the paddle to catch falling items and chase a high score.
