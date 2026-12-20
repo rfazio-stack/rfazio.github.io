@@ -59,7 +59,7 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
       gap: 1.5rem;
       margin-bottom: 4rem;
     }
@@ -71,14 +71,36 @@
       display: flex;
       flex-direction: column;
     }
-    .card img {
+    .main-img {
       width: 100%;
-      height: 180px;
+      height: 220px;
       object-fit: cover;
       background: #020617;
+      display: block;
+    }
+    .thumbs {
+      display: flex;
+      gap: 6px;
+      padding: 8px 1.5rem 0 1.5rem;
+      background: var(--card-bg);
+    }
+    .thumbs img {
+      width: 48px;
+      height: 32px;
+      object-fit: cover;
+      border-radius: 4px;
+      cursor: pointer;
+      opacity: 0.55;
+      border: 2px solid transparent;
+      transition: opacity 0.2s, border-color 0.2s;
+    }
+    .thumbs img:hover,
+    .thumbs img.active {
+      opacity: 1;
+      border-color: var(--accent);
     }
     .card-content {
-      padding: 1.5rem;
+      padding: 1.25rem 1.5rem 1.5rem 1.5rem;
       flex-grow: 1;
       display: flex;
       flex-direction: column;
@@ -96,13 +118,24 @@
     }
     .card h3 {
       margin: 0 0 0.5rem 0;
-      font-size: 1.25rem;
+      font-size: 1.35rem;
     }
     .card p {
       color: var(--muted);
       font-size: 0.95rem;
-      margin: 0 0 1.5rem 0;
+      margin: 0 0 1rem 0;
+    }
+    .features {
+      color: var(--text);
+      font-size: 0.85rem;
+      background: rgba(15, 23, 42, 0.6);
+      padding: 0.75rem;
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
       flex-grow: 1;
+    }
+    .features strong {
+      color: var(--accent);
     }
     .card-links {
       display: flex;
@@ -135,7 +168,7 @@
       <h1>Your Name</h1>
       <div class="subtitle">Unreal Engine Game Developer &amp; iOS Engineer</div>
       <p class="bio">
-        I build interactive 3D gameplay systems in Unreal Engine 5 and clean, responsive iOS apps in Swift and SwiftUI. Below are some of my featured projects.
+        I build interactive 3D gameplay systems in Unreal Engine and clean, responsive iOS apps in Swift. Below are some of my featured projects.
       </p>
       <div class="social-links">
         <a href="https://github.com" target="_blank">GitHub</a>
@@ -148,11 +181,27 @@
     <h2>Unreal Engine Games</h2>
     <div class="grid">
       <div class="card">
-        <img src="game1-screenshot.jpg" alt="Game 1 Screenshot">
+        <!-- Main Preview Image -->
+        <img id="sens-main" class="main-img" src="GamePic%201.png" alt="Sen's Mansion Screenshot">
+        
+        <!-- Clickable Thumbnails for all 5 images -->
+        <div class="thumbs">
+          <img src="GamePic%201.png" class="active" onclick="swapImg('sens-main', this)" alt="Thumbnail 1">
+          <img src="GamePic%202.png" onclick="swapImg('sens-main', this)" alt="Thumbnail 2">
+          <img src="GamePic%203.png" onclick="swapImg('sens-main', this)" alt="Thumbnail 3">
+          <img src="GamePic%204.png" onclick="swapImg('sens-main', this)" alt="Thumbnail 4">
+          <img src="GamePic%205.png" onclick="swapImg('sens-main', this)" alt="Thumbnail 5">
+        </div>
+
         <div class="card-content">
-          <span class="tag">UE5 • C++ / Blueprints</span>
-          <h3>Project Title One</h3>
-          <p>A third-person action prototype featuring custom combat mechanics, enemy AI behavior trees, and procedural level generation.</p>
+          <span class="tag">Unreal Engine • Solo Project</span>
+          <h3>Sen's Mansion</h3>
+          <p>
+            A mystery, suspenseful puzzle game designed to make players think and use their memorization skills to work their way around a sequence of puzzles across a variety of levels.
+          </p>
+          <div class="features">
+            <strong>Key Features:</strong> Collision Detection, Code Inputs to progress in the game, and Propositional Logic.
+          </div>
           <div class="card-links">
             <a href="https://itch.io" class="btn" target="_blank">Play Build</a>
             <a href="https://youtube.com" class="btn-outline" target="_blank">Watch Demo</a>
@@ -165,7 +214,7 @@
     <h2>Swift &amp; iOS Apps</h2>
     <div class="grid">
       <div class="card">
-        <img src="app1-screenshot.jpg" alt="App 1 Screenshot">
+        <img class="main-img" src="app1-screenshot.jpg" alt="App 1 Screenshot">
         <div class="card-content">
           <span class="tag">Swift • SwiftUI</span>
           <h3>App Name One</h3>
@@ -178,5 +227,15 @@
       </div>
     </div>
   </div>
+
+  <!-- Script to switch preview images when clicking thumbnails -->
+  <script>
+    function swapImg(mainId, thumbElement) {
+      document.getElementById(mainId).src = thumbElement.src;
+      const siblings = thumbElement.parentElement.querySelectorAll('img');
+      siblings.forEach(img => img.classList.remove('active'));
+      thumbElement.classList.add('active');
+    }
+  </script>
 </body>
 </html>
