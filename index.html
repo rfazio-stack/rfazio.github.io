@@ -100,7 +100,7 @@
       border-color: var(--accent);
     }
     .card-content {
-      padding: 1.25rem 1.5rem 1.5rem 1.5rem;
+      padding: 1.5rem;
       flex-grow: 1;
       display: flex;
       flex-direction: column;
@@ -133,6 +133,9 @@
       border-radius: 8px;
       margin-bottom: 1.5rem;
       flex-grow: 1;
+    }
+    .features:last-child {
+      margin-bottom: 0;
     }
     .features strong {
       color: var(--accent);
@@ -171,7 +174,7 @@
         I build interactive 3D gameplay systems in Unreal Engine and clean, responsive iOS apps in Swift. Below are some of my featured projects.
       </p>
       <div class="social-links">
-        <a href="https://github.com" target="_blank">GitHub</a>
+        <a href="https://github.com/rfazio-stack" target="_blank">GitHub</a>
         <a href="https://itch.io" target="_blank">itch.io</a>
         <a href="mailto:ryanfazio@icloud.com">Email Me</a>
       </div>
@@ -213,220 +216,30 @@
     <!-- SWIFT APPS SECTION -->
     <h2>Swift &amp; iOS Apps</h2>
     <div class="grid">
+      <!-- DESTINATIONS CARD -->
       <div class="card">
-        <img class="main-img" src="app1-screenshot.jpg" alt="App 1 Screenshot">
         <div class="card-content">
           <span class="tag">Swift • SwiftUI</span>
-          <h3>App Name One</h3>
-          <p>A native iOS productivity app with local data persistence, custom animations, and iCloud sync.</p>
-          <div class="card-links">
-            <a href="https://github.com" class="btn" target="_blank">View Code</a>
-            <a href="https://apple.com" class="btn-outline" target="_blank">TestFlight</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Script to switch preview images when clicking thumbnails -->
-  <script>
-    function swapImg(mainId, thumbElement) {
-      document.getElementById(mainId).src = thumbElement.src;
-      const siblings = thumbElement.parentElement.querySelectorAll('img');
-      siblings.forEach(img => img.classList.remove('active'));
-      thumbElement.classList.add('active');
-    }
-  </script>
-</body>
-</html>
-      font-size: 1.2rem;
-      font-weight: 500;
-      margin-bottom: 1rem;
-    }
-    .bio {
-      color: var(--muted);
-      max-width: 600px;
-      margin-bottom: 1.5rem;
-    }
-    .social-links a {
-      color: var(--text);
-      text-decoration: none;
-      margin-right: 1.5rem;
-      font-weight: 600;
-      border-bottom: 2px solid var(--accent);
-      padding-bottom: 2px;
-    }
-    h2 {
-      font-size: 1.5rem;
-      margin-bottom: 1.5rem;
-      border-bottom: 1px solid #334155;
-      padding-bottom: 0.5rem;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 1.5rem;
-      margin-bottom: 4rem;
-    }
-    .card {
-      background: var(--card-bg);
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid #334155;
-      display: flex;
-      flex-direction: column;
-    }
-    .main-img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-      background: #020617;
-      display: block;
-    }
-    .thumbs {
-      display: flex;
-      gap: 6px;
-      padding: 8px 1.5rem 0 1.5rem;
-      background: var(--card-bg);
-    }
-    .thumbs img {
-      width: 48px;
-      height: 32px;
-      object-fit: cover;
-      border-radius: 4px;
-      cursor: pointer;
-      opacity: 0.55;
-      border: 2px solid transparent;
-      transition: opacity 0.2s, border-color 0.2s;
-    }
-    .thumbs img:hover,
-    .thumbs img.active {
-      opacity: 1;
-      border-color: var(--accent);
-    }
-    .card-content {
-      padding: 1.25rem 1.5rem 1.5rem 1.5rem;
-      flex-grow: 1;
-      display: flex;
-      flex-direction: column;
-    }
-    .tag {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--accent);
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 0.25rem 0.6rem;
-      border-radius: 999px;
-      margin-bottom: 0.75rem;
-      width: fit-content;
-    }
-    .card h3 {
-      margin: 0 0 0.5rem 0;
-      font-size: 1.35rem;
-    }
-    .card p {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin: 0 0 1rem 0;
-    }
-    .features {
-      color: var(--text);
-      font-size: 0.85rem;
-      background: rgba(15, 23, 42, 0.6);
-      padding: 0.75rem;
-      border-radius: 8px;
-      margin-bottom: 1.5rem;
-      flex-grow: 1;
-    }
-    .features strong {
-      color: var(--accent);
-    }
-    .card-links {
-      display: flex;
-      gap: 1rem;
-    }
-    .btn {
-      background: var(--accent);
-      color: #0f172a;
-      text-decoration: none;
-      padding: 0.5rem 1rem;
-      border-radius: 6px;
-      font-weight: 600;
-      font-size: 0.9rem;
-    }
-    .btn-outline {
-      border: 1px solid var(--muted);
-      color: var(--text);
-      text-decoration: none;
-      padding: 0.5rem 1rem;
-      border-radius: 6px;
-      font-weight: 600;
-      font-size: 0.9rem;
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <!-- INTRO SECTION -->
-    <header>
-      <h1>Ryan Fazio</h1>
-      <div class="subtitle">Unreal Engine Game Developer &amp; iOS Engineer</div>
-      <p class="bio">
-        I build interactive 3D gameplay systems in Unreal Engine and clean, responsive iOS apps in Swift. Below are some of my featured projects.
-      </p>
-      <div class="social-links">
-        <a href="https://github.com" target="_blank">GitHub</a>
-        <a href="https://rfazio.itch.io" target="_blank">itch.io</a>
-        <a href="mailto:youremail@example.com">Email Me</a>
-      </div>
-    </header>
-
-    <!-- UNREAL GAMES SECTION -->
-    <h2>Unreal Engine Games</h2>
-    <div class="grid">
-      <div class="card">
-        <!-- Main Preview Image -->
-        <img id="sens-main" class="main-img" src="GamePic%201.png" alt="Sen's Mansion Screenshot">
-        
-        <!-- Clickable Thumbnails for all 5 images -->
-        <div class="thumbs">
-          <img src="GamePic%201.png" class="active" onclick="swapImg('sens-main', this)" alt="Thumbnail 1">
-          <img src="GamePic%202.png" onclick="swapImg('sens-main', this)" alt="Thumbnail 2">
-          <img src="GamePic%203.png" onclick="swapImg('sens-main', this)" alt="Thumbnail 3">
-          <img src="GamePic%204.png" onclick="swapImg('sens-main', this)" alt="Thumbnail 4">
-          <img src="GamePic%205.png" onclick="swapImg('sens-main', this)" alt="Thumbnail 5">
-        </div>
-
-        <div class="card-content">
-          <span class="tag">Unreal Engine • Solo Project</span>
-          <h3>Sen's Mansion</h3>
+          <h3>Destinations</h3>
           <p>
-            A suspenseful murder-mystery puzzle game where you gather evidence against a criminal named Sen. Designed to test players' memorization skills across a sequence of multi-level puzzles.
+            An iOS travel planning app developed in SwiftUI utilizing agentic software development workflows. Users can explore cities, browse local points of interest, save stops to future trip itineraries, and attach photos to locations.
           </p>
           <div class="features">
-            <strong>Key Features:</strong> Collision Detection, Code Inputs to progress in the game, and Propositional Logic.
-          </div>
-          <div class="card-links">
-            <a href="https://rfazio.itch.io/sens-mansion" class="btn" target="_blank">Play Build</a>
-            <a href="https://youtu.be/Rd4iQmHcV2Q" class="btn-outline" target="_blank">Watch Tutorial</a>
+            <strong>Key Features:</strong> City-Based Location Browsing, Custom Trip Itineraries, and Photo Attachments.
           </div>
         </div>
       </div>
-    </div>
 
-    <!-- SWIFT APPS SECTION -->
-    <h2>Swift &amp; iOS Apps</h2>
-    <div class="grid">
+      <!-- DROPS CARD -->
       <div class="card">
-        <img class="main-img" src="app1-screenshot.jpg" alt="App 1 Screenshot">
         <div class="card-content">
-          <span class="tag">Swift • SwiftUI</span>
-          <h3>App Name One</h3>
-          <p>A native iOS productivity app with local data persistence, custom animations, and iCloud sync.</p>
-          <div class="card-links">
-            <a href="https://github.com" class="btn" target="_blank">View Code</a>
-            <a href="https://apple.com" class="btn-outline" target="_blank">TestFlight</a>
+          <span class="tag">Swift • SpriteKit</span>
+          <h3>Drops</h3>
+          <p>
+            An arcade-style iOS game built with SpriteKit where players control a paddle to catch continuously falling items and build their high score.
+          </p>
+          <div class="features">
+            <strong>Key Features:</strong> SpriteKit Physics &amp; Collision Detection, Score Tracking, and Dynamic Fall-Speed Modifiers.
           </div>
         </div>
       </div>
